@@ -1,0 +1,15 @@
+# ignore python cached stuff
+*.pyc
+__pycache__/
+
+# ignore log files
+*.log
+
+# ignore compiled css
+*.css.map
+
+# ignore the folder where Django will gather static files during production (including compiled scss)
+/staticfiles/
+
+# do not commit the database file
+db.sqlite3

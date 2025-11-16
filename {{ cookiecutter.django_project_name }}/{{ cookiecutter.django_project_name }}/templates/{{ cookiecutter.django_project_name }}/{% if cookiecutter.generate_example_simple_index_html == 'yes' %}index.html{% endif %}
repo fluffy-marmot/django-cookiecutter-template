@@ -1,0 +1,15 @@
+{% if cookiecutter.use_sass == 'yes' %}{% raw %}{% load sass_tags %}{% endraw %}{% endif %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ cookiecutter.django_project_name }}</title>
+
+    {% if cookiecutter.use_sass == 'yes' %}<link href="{% raw %}{% sass_src '{% endraw %}{{ cookiecutter.django_project_name }}{% raw %}/sass/main.scss' %}{% endraw %}" rel="stylesheet" type="text/css">{% endif %}
+</head>
+    <body>
+        Welcome to your new project, {{ cookiecutter.django_project_name }}!
+    </body>
+</html>

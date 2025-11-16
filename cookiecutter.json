@@ -1,0 +1,14 @@
+{
+  "email": "",
+  "github_username": "",
+  "django_project_name": "project_name",
+  "project_short_description": "",
+  "timezone": "UTC",
+  "use_pyproject_toml": ["yes", "no"],
+  "use_requirements_txt": ["yes", "no"],
+  "use_customized_logger": ["yes", "no"],
+  "use_sass": ["yes", "no"],
+  "use_precommit": ["yes", "no"],
+  "use_ruff": ["yes", "no"],
+  "generate_example_simple_index_html": ["yes", "no"]
+}

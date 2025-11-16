@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "{{ cookiecutter.django_project_name }}"
+version = "0.1.0"
+description = "{{ cookiecutter.project_short_description }}"
+authors = [
+    { name = "{{ cookiecutter.github_username }}", email = "{{ cookiecutter.email }}"},
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=5.2.5",
+    {% if cookiecutter.use_customized_logger == 'yes' %}"colorlog>=6.9.0",{% endif %}
+    {% if cookiecutter.use_sass == 'yes' %}"django-sass-processor==1.4.1",
+    "libsass==0.23.0",{% endif %}
+]
+
+[dependency-groups]
+dev = [
+    {% if cookiecutter.use_precommit == 'yes' %}"pre-commit~=4.2.0",{% endif %}
+    {% if cookiecutter.use_ruff == 'yes' %}"ruff~=0.12.2",{% endif %}
+]
+
+[tool.setuptools]
+packages = ["{{ cookiecutter.django_project_name }}"]
+
+{% if cookiecutter.use_ruff == 'yes' %}
+[tool.ruff]
+line-length = 112
+target-version = "py312"
+fix = true
+src = ["."]
+
+[tool.ruff.lint]
+# more comprehensive linting rules
+# select = [
+#     "E",     # pycodestyle errors
+#     "W",     # pycodestyle warnings
+#     "F",     # pyflakes (includes F401)
+#     "I",     # isort
+#     "N",     # pep8-naming
+#     "UP",    # pyupgrade (auto-upgrade syntax)
+#     "B",     # flake8-bugbear (catches common bugs)
+#     "DJ",    # flake8-django (Django-specific rules!)
+# ]
+
+# or simply fix imports section
+select = ["I", "F401"]
+fixable = ["I", "F401"] # I = Sorts imports, F401 = Deletes unused imports
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+lines-between-types = 1
+section-order = [
+    "future",
+    "standard-library",
+    "third-party",
+    "django",
+    "first-party",
+    "local-folder",
+]
+
+known-third-party = ["django"]
+
+[tool.ruff.lint.flake8-django]
+django-settings-module = "{{ cookiecutter.django_project_name }}.settings"
+{% endif %}
