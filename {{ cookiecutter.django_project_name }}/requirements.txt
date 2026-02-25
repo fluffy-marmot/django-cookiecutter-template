@@ -1,6 +1,0 @@
-django>=5.2.5
-{% if cookiecutter.use_customized_logger == 'yes' %}colorlog>=6.9.0{% endif %}
-{% if cookiecutter.use_sass == 'yes' %}django-sass-processor==1.4.1
-libsass==0.23.0{% endif %}
-{% if cookiecutter.use_precommit == 'yes' %}"pre-commit~=4.2.0",{% endif %}
-{% if cookiecutter.use_ruff == 'yes' %}"ruff~=0.12.2",{% endif %}
